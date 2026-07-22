@@ -22,7 +22,7 @@
   <main class="app-layout sim-layout">
 
     <!-- ================= diagram panel ================= -->
-    <section class="panel sim-panel" aria-labelledby="diagramHeading">
+    <section class="panel sim-panel sim-panel--diagram" aria-labelledby="diagramHeading">
       <h2 class="panel__heading" id="diagramHeading">Diagram</h2>
 
       <div class="panel__canvas-wrap sim-stage-wrap">
@@ -46,7 +46,7 @@
     </section>
 
     <!-- ================= controls panel ================= -->
-    <section class="panel sim-panel" aria-labelledby="controlsHeading">
+    <section class="panel sim-panel sim-panel--controls" aria-labelledby="controlsHeading">
       <h2 class="panel__heading" id="controlsHeading">Controls</h2>
 
       <fieldset class="control-fieldset">
@@ -54,34 +54,32 @@
 
         <div class="sim-switch-row">
 
-          <span class="sim-mode-label sim-mode-label--left" id="labelCelestial">
-            celestial sphere<span class="sr-only" id="labelCelestialState"></span>
-          </span>
-
-          <span class="sim-arrow sim-arrow--left" aria-hidden="true">
-            <svg class="sim-arrow__head" viewBox="0 0 16.75 8.85" focusable="false">
-              <g transform="translate(5.85,4.45)">
-                <path id="headLeft"
-                      d="M-1.9 -0.05 Q-1.9 -2.5 -5.75 -4.45 L10.9 -0.05 -5.85 4.4 Q-1.9 2.35 -1.9 -0.05"/>
-              </g>
-            </svg>
-            <span class="sim-arrow__bar" id="barLeft"></span>
+          <span class="sim-switch-side sim-switch-side--left">
+            <span class="sim-mode-label" id="labelCelestial">celestial sphere<span class="sr-only" id="labelCelestialState"></span></span>
+            <span class="sim-arrow sim-arrow--left" aria-hidden="true">
+              <svg class="sim-arrow__head" viewBox="0 0 16.75 8.85" focusable="false">
+                <g transform="translate(5.85,4.45)">
+                  <path id="headLeft"
+                        d="M-1.9 -0.05 Q-1.9 -2.5 -5.75 -4.45 L10.9 -0.05 -5.85 4.4 Q-1.9 2.35 -1.9 -0.05"/>
+                </g>
+              </svg>
+              <span class="sim-arrow__bar" id="barLeft"></span>
+            </span>
           </span>
 
           <button type="button" class="button sim-switch" id="switchBtn">switch</button>
 
-          <span class="sim-arrow sim-arrow--right" aria-hidden="true">
-            <span class="sim-arrow__bar" id="barRight"></span>
-            <svg class="sim-arrow__head" viewBox="0 0 16.75 8.85" focusable="false">
-              <g transform="translate(5.85,4.45)">
-                <path id="headRight"
-                      d="M-1.9 -0.05 Q-1.9 -2.5 -5.75 -4.45 L10.9 -0.05 -5.85 4.4 Q-1.9 2.35 -1.9 -0.05"/>
-              </g>
-            </svg>
-          </span>
-
-          <span class="sim-mode-label sim-mode-label--right" id="labelHorizon">
-            horizon diagram<span class="sr-only" id="labelHorizonState"></span>
+          <span class="sim-switch-side sim-switch-side--right">
+            <span class="sim-arrow sim-arrow--right" aria-hidden="true">
+              <span class="sim-arrow__bar" id="barRight"></span>
+              <svg class="sim-arrow__head" viewBox="0 0 16.75 8.85" focusable="false">
+                <g transform="translate(5.85,4.45)">
+                  <path id="headRight"
+                        d="M-1.9 -0.05 Q-1.9 -2.5 -5.75 -4.45 L10.9 -0.05 -5.85 4.4 Q-1.9 2.35 -1.9 -0.05"/>
+                </g>
+              </svg>
+            </span>
+            <span class="sim-mode-label" id="labelHorizon">horizon diagram<span class="sr-only" id="labelHorizonState"></span></span>
           </span>
 
         </div>

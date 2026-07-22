@@ -1592,6 +1592,7 @@ function requestRender() {
 }
 
 function render() {
+  syncCanvasSize();
   /* All drawing stays in the original 380 x 380 Flash stage coordinates;
      only this outer scale changes with the display size and pixel ratio. */
   ctx.setTransform(renderScale, 0, 0, renderScale, 0, 0);
@@ -1824,10 +1825,13 @@ function cacheElements() {
   el.live = el.liveRegion;
 }
 
-function sizeCanvas() {
+/* Backing store follows the on-screen size so the stage stays crisp when CSS
+   scales it; the drawing code never sees this. Checked at the top of every
+   render rather than only on resize events, because resize and
+   ResizeObserver callbacks are suspended while the page is hidden and would
+   otherwise leave a stale backing store behind. */
+function syncCanvasSize() {
   dpr = window.devicePixelRatio || 1;
-  /* Backing store follows the on-screen size so the stage stays crisp when
-     CSS scales it up; the drawing code never sees this. */
   var cssWidth = canvas.getBoundingClientRect().width || STAGE;
   var backing = Math.max(1, Math.round(cssWidth * dpr));
   renderScale = backing / STAGE;
@@ -1835,6 +1839,9 @@ function sizeCanvas() {
     canvas.width = backing;
     canvas.height = backing;
   }
+}
+
+function sizeCanvas() {
   requestRender();
 }
 

@@ -16,7 +16,10 @@ and VoiceOver on macOS (Safari and Chrome) before sign-off.
   `h1`. Panels use `<h2>` (“Diagram”, “Controls”), so the hierarchy does not
   skip levels.
 * `<main class="app-layout">` with two `<section>` panels, each labelled by its
-  heading via `aria-labelledby`.
+  heading via `aria-labelledby`. The controls panel is placed to the right of
+  the diagram with CSS grid only — DOM order stays diagram → controls, so the
+  visual order and the reading/tab order agree at every width (WCAG 1.3.2 and
+  2.4.3). Below 56 rem the panels stack in that same order.
 * Controls are grouped in `<fieldset>` / `<legend>` (“Diagram shown”,
   “Observer's latitude”).
 
@@ -109,9 +112,15 @@ Non-interactive content is **not** focusable: the equation container is
   the browser font setting.
 * No fixed pixel heights crop text; grid and flex items carry `min-width: 0` so
   content wraps instead of forcing overflow.
-* Verified at a 320 px viewport with the root font size forced to 16, 24 and
-  32 px (i.e. up to 200% text scaling): no page-level horizontal scrolling and
-  no element pushed outside the viewport.
+* Verified at 320 px and 375 px viewports with the root font size forced to 16,
+  24 and 32 px (i.e. up to 200% text scaling): the panels stack in reading
+  order, there is no page-level horizontal scrolling, and no element is pushed
+  outside the viewport.
+* The switch row's connecting arrows are governed by a container query on the
+  controls panel, so they respond to the width of that panel rather than the
+  window — necessary once the panel sits in a column beside the diagram. Where
+  container queries are unsupported the arrows simply shrink instead of being
+  hidden; the labels, the button and the layout are unaffected either way.
 * The canvas keeps the original 380 × 380 stage coordinates and is scaled by CSS
   with its aspect ratio preserved; its backing store is matched to the displayed
   size × `devicePixelRatio` so it stays crisp. Pointer coordinates are mapped

@@ -125,9 +125,16 @@ are 12 px device text).
 ## Deviations from the original
 
 1. **Chrome, palette, layout and fonts** follow the KL-UNL foundation and the
-   accessibility rules rather than the Flash pixel layout. The panel structure
-   and reading order mirror the original screenshot: diagram on top, then the
-   `celestial sphere ← switch → horizon diagram` row, then the latitude row.
+   accessibility rules rather than the Flash pixel layout. The control box sits
+   to the **right** of the diagram on desktop and tablet, and moves **below** it
+   below the foundation's own 56 rem breakpoint. This departs from the
+   original's single stacked column (the screenshot puts the controls directly
+   under the diagram) in order to use the two-column KL-UNL grid on wide
+   screens; the panel grouping, the contents of each panel and the reading
+   order are unchanged — DOM order is still diagram → controls, so the stacked
+   mobile layout reproduces the original arrangement exactly. Within the
+   controls panel the order is still the `celestial sphere ← switch → horizon
+   diagram` row followed by the latitude row.
 
 2. **Transition-arrow colours remapped.** The original fades the labels and
    arrow between `#e0e0e0` and `#000000`. `#e0e0e0` on white is about 1.3:1 and
